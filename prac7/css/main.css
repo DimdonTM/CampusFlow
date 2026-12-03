@@ -1,0 +1,54 @@
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif} header,main{max-width:1200px;margin:auto;padding:var(--space)} header{display:flex;justify-content:space-between;align-items:center} .stats,.projects,.toolbar{display:grid;gap:var(--space);margin-block:var(--space)} .stats>div,.project{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space);min-width:0;overflow-wrap:anywhere} .stats strong{display:block;font-size:1.5rem} button,input,select,textarea{font:inherit;max-width:100%;padding:8px;border:1px solid var(--border);border-radius:6px} button{cursor:pointer;background:var(--accent);color:var(--on-accent)} label{display:grid;gap:4px} dialog{max-width:min(480px,90vw);background:var(--surface);color:var(--text);border:1px solid var(--border)} :focus-visible{outline:3px solid var(--accent);outline-offset:3px} [hidden]{display:none!important}
+
+header, main { max-width: 1232px }
+header { gap: 12px }
+header strong { font-size: 1.375rem }
+main h1 { margin-block: 0 8px }
+
+.stats { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.stats { gap: clamp(6px, 1vw, var(--space)) }
+.stats > div { padding: clamp(8px, 2vw, 16px) }
+.stats > div { font-size: 0.8rem }
+
+.toolbar { align-items: end }
+.toolbar label { min-width: 0 }
+
+.toolbar input,
+.toolbar select,
+.project select,
+.project progress,
+dialog input,
+dialog textarea { width: 100% }
+
+.project { display: grid }
+.project { align-content: start }
+.project { gap: 10px }
+.project h2, .project p { margin: 0 }
+.project h2 { font-size: 1.125rem }
+.project progress { accent-color: var(--accent) }
+
+.project [data-action=delete] { justify-self: start }
+.project [data-action=delete] { padding-inline: 0 }
+.project [data-action=delete] { background: transparent }
+.project [data-action=delete] { border-color: transparent }
+.project [data-action=delete] { color: var(--danger) }
+
+dialog { width: min(480px, 90vw) }
+dialog { border-radius: var(--radius) }
+dialog form { display: grid }
+dialog form { gap: 12px }
+dialog textarea { min-height: 6rem }
+dialog textarea { resize: vertical }
+#form-error:empty { display: none }
+#form-error, #storage-warning { color: var(--danger) }
+button:disabled { opacity: 0.65 }
+button:disabled { cursor: default }
+
+@media (min-width: 700px) {
+  .toolbar { grid-template-columns: minmax(0, 2fr) minmax(135px, 1fr) minmax(170px, 1fr) max-content }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+
+@media (min-width: 1000px) {
+  .projects { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
